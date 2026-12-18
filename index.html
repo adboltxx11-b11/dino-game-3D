@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الديناصور 3D - Dino Runner 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- مكتبة Three.js للرسومات ثلاثية الأبعاد (بدون حاجة لتثبيت أو أوامر تيرمنال) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <!-- واجهة النقاط والحالة -->
+    <div id="hud">
+        <div class="score-box">
+            <span class="label">HI</span>
+            <span id="high-score">00000</span>
+            <span id="current-score" class="current">00000</span>
+        </div>
+        <div class="mode-badge" id="mode-badge">☀️ نهار</div>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div id="start-screen" class="overlay">
+        <div class="card">
+            <h1>🦖 Dino 3D</h1>
+            <p class="subtitle">نفس أجواء لعبة الديناصور الكلاسيكية... لكن <strong>3D</strong>!</p>
+            <div class="controls-info">
+                <span><kbd>Space</kbd> أو <kbd>↑</kbd> للقفز</span>
+                <span><kbd>↓</kbd> للانحناء (تحت الطيور)</span>
+            </div>
+            <button id="start-btn" class="btn-primary">ابدأ اللعب</button>
+        </div>
+    </div>
+
+    <!-- شاشة الخسارة -->
+    <div id="game-over-screen" class="overlay hidden">
+        <div class="card">
+            <h2>انتهت اللعبة!</h2>
+            <p class="final-score">النتيجة: <strong id="final-score-val">0</strong></p>
+            <p class="best-score">أعلى نتيجة: <strong id="best-score-val">0</strong></p>
+            <button id="restart-btn" class="btn-primary">العب مجدداً</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
